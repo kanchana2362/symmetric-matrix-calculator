@@ -1,0 +1,60 @@
+Html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalue & Eigenvector Calculator</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f0f4ff; }
+  h1 { color: #333; }
+  input { width: 50px; margin: 4px; text-align: center; }
+  button { margin-top: 10px; padding: 8px 12px; cursor: pointer; }
+  pre { background: #fff; padding: 10px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Eigenvalue & Eigenvector Calculator</h1>
+<p>Enter a 3×3 symmetric matrix:</p>
+
+<div id="matrix">
+  <input id="a11" type="number" value="2">
+  <input id="a12" type="number" value="2">
+  <input id="a13" type="number" value="1"><br>
+  <input id="a21" type="number" value="2">
+  <input id="a22" type="number" value="3">
+  <input id="a23" type="number" value="1"><br>
+  <input id="a31" type="number" value="1">
+  <input id="a32" type="number" value="1">
+  <input id="a33" type="number" value="2"><br>
+</div>
+
+<button onclick="computeEigen()">Compute Eigenvalues & Eigenvectors</button>
+
+<h3>Result:</h3>
+<pre id="output"></pre>
+
+<!-- Use math.js for matrix and eigenvalue calculations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+<script>
+function computeEigen() {
+  const A = [
+    [parseFloat(a11.value), parseFloat(a12.value), parseFloat(a13.value)],
+    [parseFloat(a21.value), parseFloat(a22.value), parseFloat(a23.value)],
+    [parseFloat(a31.value), parseFloat(a32.value), parseFloat(a33.value)]
+  ];
+  
+  // Ensure symmetric
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 3; j++)
+      if (A[i][j] !== A[j][i])
+        return output.textContent = "Matrix is not symmetric!";
+
+  const result = math.eigs(A); // math.js computes eigenvalues/vectors
+  let text = "Eigenvalues:\n" + JSON.stringify(result.values, null, 2) + "\n\n";
+  text += "Eigenvectors (columns):\n" + JSON.stringify(result.vectors, null, 2);
+  output.textContent = text;
+}
+</script>
+</body>
+</html>
